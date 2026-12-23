@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phone width check</title>
+<style>body{margin:0;background:#888}iframe{display:block;width:390px;border:0;margin:0 auto;background:#fff}</style>
+</head>
+<body>
+<iframe id="f" title="Page at 390px"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var f = document.getElementById("f");
+  f.style.height = (q.get("h") || "4000") + "px";
+  f.src = "https://multipage-redesign-globallink-exchange-website.globallink.workers.dev/" + (q.get("p") || "");
+</script>
+</body>
+</html>
