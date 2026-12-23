@@ -392,9 +392,9 @@ footer .f-head { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0
   .capabilities { grid-template-columns: 1fr 1fr; }
   .cap:nth-child(3) { border-left: none; }
   .cap:nth-child(1), .cap:nth-child(2) { border-bottom: 1px solid var(--line); }
-  .svc-cards, .corridor-grid, .res-grid { grid-template-columns: 1fr; }
-  .flagship { grid-template-columns: 1fr; padding: 32px 26px; }
-  .division-body, .case, .about, .contact-wrap { grid-template-columns: 1fr; }
+  .svc-cards, .corridor-grid, .res-grid { grid-template-columns: minmax(0, 1fr); }
+  .flagship { grid-template-columns: minmax(0, 1fr); padding: 32px 26px; }
+  .division-body, .case, .about, .contact-wrap { grid-template-columns: minmax(0, 1fr); }
   .service-list, .client-grid { grid-template-columns: 1fr; }
 }
 
@@ -466,7 +466,8 @@ footer .f-head { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0
 section.cta-section { border-top: none; }
 
 @media (max-width: 900px) {
-  .video-split, .case-preview { grid-template-columns: 1fr; gap: 28px; }
+  .video-split, .case-preview { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .video-split .video-frame { width: 100%; max-width: 400px; }
   .case-preview { padding: 28px 24px; }
   .cta-panel { padding: 40px 24px; }
   .page-hero { padding-block: 44px 32px; }
@@ -495,12 +496,12 @@ section.cta-section { border-top: none; }
   margin-inline: -20px; padding-inline: 20px;
   border-bottom: 3px solid var(--copper);
 }
-.hero-band .hero { padding-block: 84px 72px; gap: 56px; }
+.hero-band .hero { padding-block: 84px 72px; gap: 56px; grid-template-columns: 1.3fr 0.7fr; }
 .hero-band .eyebrow { color: var(--gold); }
 .hero-band .eyebrow::before { background: var(--gold); }
 .hero-band h1 {
   color: var(--panel-text);
-  font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.005em;
+  font-size: clamp(2.6rem, 5.6vw, 4.2rem); line-height: 1.04; letter-spacing: -0.005em;
 }
 .hero-band h1 em { color: var(--gold); }
 .hero-band .lede { color: var(--panel-muted); font-size: 1.14rem; }
@@ -519,7 +520,7 @@ section.cta-section { border-top: none; }
 .hero-band + .shell > section:first-child { padding-top: 72px; }
 
 @media (max-width: 900px) {
-  .hero-band .hero { padding-block: 56px 48px; gap: 36px; }
+  .hero-band .hero { padding-block: 56px 48px; gap: 36px; grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .hero-band { margin-inline: -16px; padding-inline: 16px; }
