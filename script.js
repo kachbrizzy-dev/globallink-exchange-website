@@ -1,34 +1,16 @@
 (function () {
-  // Enquiry form (Contact page): same behaviour as before, a confirmation on the page.
-  var form = document.getElementById("enquiry-form");
-  var confirmBox = document.getElementById("enq-confirm");
-  var confirmText = document.getElementById("enq-confirm-text");
-  if (form && confirmBox && confirmText) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      // Basic spam protection: honeypot field must remain empty.
-      if (document.getElementById("enq-website").value !== "") return;
-      var name = document.getElementById("enq-name").value.trim();
-      var service = document.getElementById("enq-service").value;
-      confirmText.textContent = (name ? name + ", thank you" : "Thank you") +
-        " — we have received your enquiry about " + service.toLowerCase() +
-        " and aim to respond within two business days with a clear recommendation.";
-      form.hidden = true;
-      confirmBox.hidden = false;
-      confirmBox.scrollIntoView({ block: "nearest" });
-    });
+  // Contact links open the visitor's own email app. When a page links to
+  // contact.html?service=..., put that service in the email's subject line.
+  var service = "";
+  if (window.URLSearchParams) {
+    service = new URLSearchParams(window.location.search).get("service") || "";
   }
-
-  // Preselect the service on the form when a link such as contact.html?service=Market%20entry is used.
-  var select = document.getElementById("enq-service");
-  if (select && window.URLSearchParams) {
-    var wanted = new URLSearchParams(window.location.search).get("service");
-    if (wanted) {
-      for (var i = 0; i < select.options.length; i++) {
-        if (select.options[i].text.toLowerCase() === wanted.toLowerCase()) { select.selectedIndex = i; break; }
-      }
-    }
-  }
+  document.querySelectorAll("a.js-mailto").forEach(function (link) {
+    var topic = link.getAttribute("data-service") || service;
+    if (!topic) return;
+    var subject = "Enquiry: " + topic + " (Globallink Exchange website)";
+    link.href = "mailto:info@globallinkexchange.com?subject=" + encodeURIComponent(subject);
+  });
 
   // Open the matching legal section for links to #privacy, #terms or #disclaimer,
   // whether the link is on this page or arrives from another page.

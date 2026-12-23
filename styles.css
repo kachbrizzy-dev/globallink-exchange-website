@@ -351,21 +351,6 @@ section + section { border-top: 1px solid var(--line); }
 
 /* ---------- contact ---------- */
 .contact-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 44px; align-items: start; }
-form.enq { display: flex; flex-direction: column; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.02em; }
-.field input, .field select, .field textarea {
-  font-family: var(--body); font-size: 0.92rem; color: var(--ink);
-  background: var(--ground); border: 1px solid var(--line-strong); border-radius: 6px;
-  padding: 10px 12px;
-}
-.field textarea { resize: vertical; min-height: 110px; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.enq-confirm { background: var(--copper-soft); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
-.enq-confirm b { font-family: var(--display); font-size: 1.2rem; font-weight: 600; }
-.enq-confirm p { font-size: 0.92rem; color: var(--ink-soft); }
 
 /* ---------- final cta ---------- */
 .final-cta { text-align: center; padding-block: 74px; }
@@ -411,7 +396,6 @@ footer .f-head { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0
   .flagship { grid-template-columns: 1fr; padding: 32px 26px; }
   .division-body, .case, .about, .contact-wrap { grid-template-columns: 1fr; }
   .service-list, .client-grid { grid-template-columns: 1fr; }
-  .field-row { grid-template-columns: 1fr; }
 }
 
 /* ---------- multipage additions ---------- */
@@ -498,10 +482,74 @@ section.cta-section { border-top: none; }
   .hero h1 { font-size: 2.35rem; }
   .flagship { padding: 28px 20px; }
   .groupings li { flex-direction: column; gap: 2px; }
-  form.enq { padding: 20px; }
   header.site { position: static; }
   .hero-map { display: none; }
 }
 
 /* contact page opening */
 .contact-wrap h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); letter-spacing: 0.002em; margin-top: 16px; }
+
+/* ---------- homepage opening band ---------- */
+.hero-band {
+  background: var(--navy-deep); color: var(--panel-text);
+  margin-inline: -20px; padding-inline: 20px;
+  border-bottom: 3px solid var(--copper);
+}
+.hero-band .hero { padding-block: 84px 72px; gap: 56px; }
+.hero-band .eyebrow { color: var(--gold); }
+.hero-band .eyebrow::before { background: var(--gold); }
+.hero-band h1 {
+  color: var(--panel-text);
+  font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.005em;
+}
+.hero-band h1 em { color: var(--gold); }
+.hero-band .lede { color: var(--panel-muted); font-size: 1.14rem; }
+.hero-band .btn-ghost { color: var(--panel-text); border-color: #3A4E68; }
+.hero-band .btn-ghost:hover { background: var(--navy); color: var(--panel-text); }
+.hero-band .region-wrap { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--panel-line); }
+.hero-band .region-row { color: var(--panel-text); font-size: 0.76rem; }
+.hero-band .region-row li::before { color: var(--gold); }
+.hero-band .map-frame { stroke: var(--panel-line); }
+.hero-band .map-arc { stroke: #3A4E68; }
+.hero-band .map-arc.hot { stroke: var(--gold); }
+.hero-band .map-node { fill: var(--gold); }
+.hero-band .map-ring { stroke: #4A5F7A; }
+.hero-band .map-label { fill: var(--panel-muted); }
+.hero-band .map-node-label { fill: var(--panel-text); }
+.hero-band + .shell > section:first-child { padding-top: 72px; }
+
+@media (max-width: 900px) {
+  .hero-band .hero { padding-block: 56px 48px; gap: 36px; }
+}
+@media (max-width: 600px) {
+  .hero-band { margin-inline: -16px; padding-inline: 16px; }
+  .hero-band .hero { padding-block: 44px 40px; }
+  .hero-band h1 { font-size: 2.5rem; }
+  .hero-band .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-band .hero-ctas .btn { text-align: center; }
+  .hero-band + .shell > section:first-child { padding-top: 52px; }
+}
+
+/* ---------- contact by email ---------- */
+.email-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+}
+.email-head, .email-subhead {
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted);
+}
+.email-address {
+  font-family: var(--display); font-size: clamp(1.3rem, 3vw, 1.75rem); font-weight: 600;
+  color: var(--ink); overflow-wrap: anywhere;
+}
+.email-address:hover { color: var(--copper-ink); }
+.email-hint { font-size: 0.84rem; color: var(--muted); }
+.email-include { border-top: 1px dashed var(--line-strong); padding-top: 18px; margin-top: 6px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.email-include ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.email-include li { position: relative; padding-left: 18px; font-size: 0.92rem; color: var(--ink-soft); }
+.email-include li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 8px; height: 1.5px; background: var(--copper); }
+@media (max-width: 600px) {
+  .email-card { padding: 22px 20px; }
+  .email-card .btn { align-self: stretch; text-align: center; }
+}
