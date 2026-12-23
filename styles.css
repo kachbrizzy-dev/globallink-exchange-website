@@ -87,7 +87,7 @@ a { color: var(--copper-ink); text-decoration-thickness: 1px; text-underline-off
 a:hover { color: var(--copper); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 
-.shell { max-width: 1100px; margin-inline: auto; }
+.shell { max-width: 1180px; margin-inline: auto; }
 h1, h2, h3, h4 { font-family: var(--display); line-height: 1.14; text-wrap: balance; margin: 0; font-weight: 600; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: 0.002em; }
 h3 { font-size: 1.35rem; }
@@ -109,7 +109,7 @@ header.site {
   margin-inline: -20px; padding-inline: 20px;
 }
 .nav {
-  max-width: 1100px; margin-inline: auto;
+  max-width: 1180px; margin-inline: auto;
   display: flex; align-items: center; gap: 18px;
   padding-block: 13px; flex-wrap: wrap;
 }
@@ -495,10 +495,10 @@ section.band + section.band, .region-band + section.band { border-top: none; }
 
 /* opening */
 .opening { padding-block: 64px 76px; }
-.opening-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+.opening-grid { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 48px; align-items: center; }
 .opening .eyebrow { color: var(--brand-copper); }
 .opening h1 {
-  color: #FFFFFF; font-size: clamp(2.6rem, 5.2vw, 4.1rem); line-height: 1.12; margin-top: 18px;
+  color: #FFFFFF; font-size: clamp(2.6rem, 4.6vw, 3.75rem); line-height: 1.14; margin-top: 18px;
 }
 .opening .lede { color: #DCE3EC; font-size: 1.2rem; margin-top: 40px; max-width: 30em; }
 .opening .btn { margin-top: 26px; padding: 17px 26px; font-size: 1rem; }
@@ -534,7 +534,7 @@ section.band + section.band, .region-band + section.band { border-top: none; }
   align-self: stretch; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em;
   text-transform: uppercase; color: #F0DCC5;
 }
-.video-panel .video-frame { width: 100%; max-width: 340px; border: none; border-radius: 0; }
+.video-panel .video-frame { width: 100%; max-width: 300px; border: none; border-radius: 0; }
 
 /* case study preview */
 .case-band .body { max-width: 40em; }
