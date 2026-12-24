@@ -549,6 +549,7 @@ section.cta-section { border-top: none; }
 .cta-inner .btn { padding: 17px 30px; font-size: 1rem; }
 .cta-panel { background: var(--brand-navy); padding: 44px 40px; }
 .band.cta-band { padding-block: 52px; }
+.cta-email { display: none; }
 
 @media (max-width: 900px) {
   .opening-grid, .china-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -564,14 +565,23 @@ section.cta-section { border-top: none; }
   body { padding-inline: 16px; }
   header.site, .topbar, .band, .region-band { margin-inline: -16px; padding-inline: 16px; }
   header.site { position: static; }
-  .topbar .shell { justify-content: center; text-align: center; }
-  .topbar .tag { display: none; }
-  .nav { gap: 12px; padding-block: 14px; }
-  .logo-mark { width: 32px; height: 40px; }
-  .wordmark .wm-a, .wordmark .wm-b { font-size: 1.3rem; }
+  .topbar { font-size: 0.72rem; }
+  .topbar .shell { justify-content: center; text-align: center; padding-block: 7px; }
+  .topbar a { display: none; }
+  .nav { gap: 8px; padding-block: 10px 8px; }
+  .wordmark { gap: 10px; }
+  .logo-mark { width: 28px; height: 35px; }
+  .wordmark .wm-a, .wordmark .wm-b { font-size: 1.22rem; }
   .nav-links { margin-left: 0; width: 100%; justify-content: space-between; gap: 2px; }
-  .nav-links a { padding: 8px 6px; font-size: 0.88rem; }
-  .nav-cta { margin-left: 0; padding: 9px 12px !important; }
+  .nav-links a { padding: 6px 6px; font-size: 0.88rem; }
+  .nav-cta { margin-left: 0; padding: 8px 12px !important; }
+  .opening { padding-block: 32px 40px; }
+  .opening-grid { gap: 28px; }
+  .opening h1 { margin-top: 12px; }
+  .opening .lede { margin-top: 16px; }
+  .opening .btn { margin-top: 20px; padding-block: 15px; }
+  .cta-email { display: block; width: 100%; margin: 0; text-align: center; color: #C9D2DE; font-size: 0.95rem; }
+  .cta-email a { color: #FFFFFF; }
   section { padding-block: 48px; }
   .band { padding-block: 48px; }
   .opening h1 { font-size: 2.45rem; }
